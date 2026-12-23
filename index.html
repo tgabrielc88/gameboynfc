@@ -1,1 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PKY - Game Boy Color NFC</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
+    html, body, #game {
+      width: 100%;
+      height: 100dvh;
+      background-color: #121212;
+      overflow: hidden;
+      touch-action: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+
+  <script>
+    window.EJS_player = '#game';
+    window.EJS_core = 'gbc';
+    window.EJS_gameUrl = './PKY.gbc';
+    window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+    window.EJS_language = 'pt-BR';
+    window.EJS_startOnLoaded = true;
+  </script>
+  <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
+</body>
+</html>
