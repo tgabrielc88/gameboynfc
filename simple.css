@@ -1,126 +1,55 @@
 /* copied from
-- https://github.com/chrismaltby/gb-studio/blob/v2beta/appData/js-emulator/css/style.css
-- (see LICENSE.gbstudio)
+ * https://github.com/chrismaltby/gb-studio/blob/v2beta/appData/js-emulator/css/style.css
+ * (see LICENSE.gbstudio)
  *
-- modifications are marked with binjgb below.
+ * modifications are marked with binjgb below.
  */
-:root {
-  --gbc-shell-top: #6d48a8;
-  --gbc-shell-bottom: #47297a;
-  --gbc-bezel: #232428;
-  --gbc-bezel-border: #8d86a3;
-  --gbc-led-off: #3a1818;
-  --gbc-led-on: #ff3b30;
-  --gbc-btn-dark: #2c2d33;
-  --gbc-btn-ab: #7a1c4b;
-  --gbc-btn-ab-light: #a82868;
-}
-
-html {
-  min-height: 100dvh;
-}
-
 body {
-  background:
-    radial-gradient(circle at 50% 12%, rgba(255, 255, 255, 0.14), transparent 55%),
-    linear-gradient(170deg, var(--gbc-shell-top) 0%, var(--gbc-shell-bottom) 100%);
+  background: #031921;
   color: #fff;
   font-family: "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue",
     Helvetica, Arial, "Lucida Grande", sans-serif;
   font-weight: 300;
   margin: 0;  /* binjgb */
   padding: 0;  /* binjgb */
-  min-height: 100dvh;
   touch-action: none;
   -webkit-touch-callout: none;
   user-select: none;
   -webkit-user-select: none;  /* binjgb */
-  -webkit-tap-highlight-color: transparent;
   overflow: hidden;
 }
 
 #game {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
   position: absolute;
-  top: 0;
-  left: 0;
   width: 100%;
-  height: calc(100dvh - 210px);
-  padding: 16px 14px 8px;
-  box-sizing: border-box;
+  height: 100%;
   touch-action: none;
 }
 
-/* Moldura clássica do Game Boy Color ao redor da tela */
-#game:before {
-  content: "COLOR";
-  position: relative;
-  align-self: flex-end;
-  margin-right: 14px;
-  margin-bottom: -10px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: #1a1b1f;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #c8b8f0;
-  z-index: 2;
-}
-
 #game canvas {
-  width: 100%;
-  max-width: 420px;
-  max-height: 100%;
-  aspect-ratio: 160 / 144;
   object-fit: contain;
-  background: #0f1610;
-  border: 14px solid var(--gbc-bezel);
-  border-bottom-width: 26px;
-  border-radius: 12px 12px 26px 12px;
-  box-sizing: border-box;
-  box-shadow:
-    0 0 0 2px var(--gbc-bezel-border),
-    inset 0 2px 8px rgba(0, 0, 0, 0.85),
-    0 10px 24px rgba(0, 0, 0, 0.45);
   image-rendering: -moz-crisp-edges;
   image-rendering: -webkit-crisp-edges;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
 
-/* LED de energia simulado no canto inferior esquerdo da moldura */
-#game:after {
-  content: "";
-  position: absolute;
-  bottom: 17px;
-  left: calc(50% - min(210px, 50vw) + 24px);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--gbc-led-on);
-  box-shadow: 0 0 8px var(--gbc-led-on);
-  pointer-events: none;
-}
-
 #controller {
   display: none;
   position: fixed;
-  bottom: 0;
+  bottom: 0px;
   height: 210px;
   width: 100%;
   touch-action: none;
-  opacity: 0.95;
+  opacity: 0.8;
 }
 
 #controller_dpad {
   position: absolute;
   bottom: 20px;
-  left: 0;
+  left: 0px;
   width: 184px;
   height: 184px;
 }
@@ -130,11 +59,16 @@ body {
   display: block;
   width: 48px;
   height: 48px;
-  background: radial-gradient(circle at 35% 35%, #464852 0%, var(--gbc-btn-dark) 80%);
+  background: #5c5c5c;
+  background: radial-gradient(
+    ellipse at center,
+    #5c5c5c 0%,
+    #555 59%,
+    #5c5c5c 60%
+  );
   position: absolute;
   left: 68px;
   top: 68px;
-  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.14);
 }
 
 #controller_left {
@@ -143,10 +77,10 @@ body {
   top: 68px;
   width: 48px;
   height: 48px;
-  background: linear-gradient(180deg, #4b4d57 0%, var(--gbc-btn-dark) 100%);
-  border-top-left-radius: 6px;
-  border-bottom-left-radius: 6px;
-  box-shadow: 0 3px 0 #18191d, 0 5px 8px rgba(0, 0, 0, 0.35);
+  background: #666;
+  background: radial-gradient(ellipse at center, #666 0%, #5c5c5c 80%);
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
 }
 
 #controller_right {
@@ -155,10 +89,10 @@ body {
   top: 68px;
   width: 48px;
   height: 48px;
-  background: linear-gradient(180deg, #4b4d57 0%, var(--gbc-btn-dark) 100%);
-  border-top-right-radius: 6px;
-  border-bottom-right-radius: 6px;
-  box-shadow: 0 3px 0 #18191d, 0 5px 8px rgba(0, 0, 0, 0.35);
+  background: #666;
+  background: radial-gradient(ellipse at center, #666 0%, #5c5c5c 80%);
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
 }
 
 #controller_up {
@@ -167,10 +101,10 @@ body {
   top: 20px;
   width: 48px;
   height: 48px;
-  background: linear-gradient(180deg, #4b4d57 0%, var(--gbc-btn-dark) 100%);
-  border-top-left-radius: 6px;
-  border-top-right-radius: 6px;
-  box-shadow: 0 3px 0 #18191d, 0 5px 8px rgba(0, 0, 0, 0.35);
+  background: #666;
+  background: radial-gradient(ellipse at center, #666 0%, #5c5c5c 80%);
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
 }
 
 #controller_down {
@@ -179,10 +113,10 @@ body {
   top: 116px;
   width: 48px;
   height: 48px;
-  background: linear-gradient(180deg, #4b4d57 0%, var(--gbc-btn-dark) 100%);
-  border-bottom-left-radius: 6px;
-  border-bottom-right-radius: 6px;
-  box-shadow: 0 3px 0 #18191d, 0 5px 8px rgba(0, 0, 0, 0.35);
+  background: #666;
+  background: radial-gradient(ellipse at center, #666 0%, #5c5c5c 80%);
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
 }
 
 #controller_a {
@@ -201,34 +135,33 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  font-weight: 700;
-  font-size: 28px;
-  color: #f8dce9;
+  font-weight: bold;
+  font-size: 32px;
+  color: #440f1f;
   line-height: 64px;
   width: 64px;
   height: 64px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 28%, var(--gbc-btn-ab-light) 0%, var(--gbc-btn-ab) 75%);
-  border: 2px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 4px 0 #420c27, 0 7px 12px rgba(0, 0, 0, 0.4);
+  border-radius: 64px;
+  background: #870a4c;
+  background: radial-gradient(ellipse at center, #ab1465 0%, #8b1e57 100%);
+  box-shadow: 0px 4px 5px rgba(0, 0, 0, 0.2);
 }
 
 .capsuleBtn {
-  font-weight: 700;
+  font-weight: bold;
   font-size: 10px;
-  letter-spacing: 0.06em;
-  color: #e6e2f2;
+  color: #111;
   display: flex;
   justify-content: center;
   align-items: center;
-  line-height: 32px;
+  line-height: 40px;
   text-transform: uppercase;
   width: 64px;
   height: 32px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #625c78 0%, #3d384f 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 3px 0 #232030, 0 4px 8px rgba(0, 0, 0, 0.35);
+  border-radius: 40px;
+  background: #222;
+  background: radial-gradient(ellipse at center, #666 0%, #555 100%);
+  box-shadow: 0px 4px 5px rgba(0, 0, 0, 0.2);
 }
 
 #controller_start {
@@ -244,9 +177,7 @@ body {
 }
 
 .btnPressed {
-  opacity: 0.85;
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 #18191d, 0 2px 4px rgba(0, 0, 0, 0.35) !important;
+  opacity: 0.5;
 }
 
 @media only screen and (max-device-width: 320px) and (orientation: portrait) {
@@ -277,21 +208,13 @@ body {
   #controller {
     display: none;
   }
-
-  #game {
-    height: 100dvh;
-  }
-
-  #game:after {
-    display: none;
-  }
 }
 
 /* Small devices in landscape */
 @media only screen and (max-device-width: 300px) and (orientation: landscape) {
   html,
   body {
-    height: 100dvh;
+    height: 100%;
   }
   body {
     display: flex;
@@ -301,11 +224,6 @@ body {
 
   #game:after {
     content: "PLEASE ROTATE ↻";
-    position: static;
-    width: auto;
-    height: auto;
-    background: none;
-    box-shadow: none;
     font-size: 24px;
     font-weight: bold;
     color: #fff;
@@ -326,14 +244,6 @@ body {
   #controller {
     bottom: 50%;
     transform: translateY(50%);
-    opacity: 0.65;
-  }
-
-  #game {
-    height: 100dvh;
-  }
-
-  #game:after {
-    display: none;
+    opacity: 0.5;
   }
 }
